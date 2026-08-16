@@ -17,25 +17,42 @@
             height: 100vh;
             background: linear-gradient(135deg, #fff0f5 0%, #ffb6c1 100%);
             font-family: 'Poppins', sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
+            overflow: hidden; 
             position: relative;
         }
 
+        /* Screen Management */
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 0.5s ease-in-out;
+            z-index: 1;
+        }
+
+        .hidden {
+            display: none !important;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Containers (Home & Message) */
         .container {
             background: rgba(255, 255, 255, 0.95);
             padding: 40px;
             border-radius: 25px;
             box-shadow: 0 20px 50px rgba(255, 105, 180, 0.3);
             text-align: center;
-            z-index: 10;
             max-width: 450px;
             width: 90%;
-            transform: translateY(0);
-            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
             border: 2px solid #ffe4e1;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
         }
 
         .container.celebrate {
@@ -62,13 +79,14 @@
             background: linear-gradient(45deg, #ff69b4, #ff1493);
             color: white;
             border: none;
-            padding: 15px 35px;
-            font-size: 1.2em;
+            padding: 15px 30px;
+            font-size: 1.1em;
             border-radius: 50px;
             cursor: pointer;
             font-weight: 600;
             transition: all 0.3s ease;
             box-shadow: 0 10px 20px rgba(255, 105, 180, 0.4);
+            margin: 10px;
         }
 
         .btn:hover {
@@ -76,8 +94,16 @@
             box-shadow: 0 15px 25px rgba(255, 20, 147, 0.5);
         }
 
-        .hidden {
-            display: none !important;
+        .btn-outline {
+            background: transparent;
+            color: #ff1493;
+            border: 2px solid #ff1493;
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 20, 147, 0.1);
+            box-shadow: 0 10px 20px rgba(255, 105, 180, 0.2);
         }
 
         /* Message styling */
@@ -89,6 +115,87 @@
         .highlight {
             color: #ff1493;
             font-weight: 700;
+        }
+
+        /* Game specific styles */
+        #gameArea, #gameArea2, #gameArea3 {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .game-ui {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 25px;
+            border-radius: 20px;
+            color: #ff1493;
+            font-size: 1.2em;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.2);
+            z-index: 10;
+            text-align: center;
+        }
+
+        /* Game 1: Hearts */
+        #targetEmoji {
+            position: absolute;
+            font-size: 3em;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.1s;
+        }
+        #targetEmoji:active { transform: scale(0.8); }
+
+        /* Game 2: Balloons */
+        .balloon {
+            position: absolute;
+            font-size: 3.5em;
+            cursor: pointer;
+            user-select: none;
+            animation: floatUpBalloons 4s linear forwards;
+            bottom: -100px;
+        }
+        .balloon:active { transform: scale(0.5); opacity: 0; }
+
+        @keyframes floatUpBalloons {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-120vh); }
+        }
+
+        /* Game 3: Candle */
+        #candleEmoji {
+            font-size: 6em;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.1s;
+            margin-top: 50px;
+        }
+        #candleEmoji:active { transform: scale(0.9); }
+        
+        .progress-container {
+            width: 80%;
+            max-width: 300px;
+            height: 25px;
+            background: #ffe4e1;
+            border-radius: 15px;
+            margin-top: 30px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            transition: width 0.1s ease;
         }
 
         @keyframes fadeIn {
@@ -104,31 +211,218 @@
 </head>
 <body>
 
-    <div class="container" id="card">
-        <div id="intro">
-            <h1>Hey Eshal... 👀</h1>
-            <p>I know I might be a little late, but I have a special surprise just for you.</p>
-            <button class="btn" id="startBtn">Open Gift 🎀</button>
-        </div>
-
-        <div id="wishes" class="hidden wishes-content">
-            <h1>Happy Birthday<br><span class="highlight">Eshal!</span> 🎂🤍</h1>
-            <p>Hi Eshal! 👋 I know I'm too late, but I wish you the happiest birthday! 🥳 May you have a truly blessed and a perfect happy day. ✨ HAPPY BIRTHDAY CUTIEE! 🎀💖</p>
+    <!-- SCREEN 1: Home Screen -->
+    <div id="screen-home" class="screen">
+        <div class="container">
+            <h1>Hi Eshal! 👋</h1>
+            <p>I have a special birthday surprise for you. Do you want to play a few quick games to unlock it?</p>
+            <button class="btn" id="btnPlayGame">Play Games 🎮</button>
+            <button class="btn btn-outline" id="btnSkipGame">Skip to Message ⏩</button>
         </div>
     </div>
 
-    <!-- Yahan song.mp3 file attach hogi background music ke liye -->
+    <!-- SCREEN 2: Level 1 - Catch Hearts -->
+    <div id="screen-game" class="screen hidden">
+        <div id="gameArea">
+            <div class="game-ui">Level 1: Catch Hearts<br><span id="scoreDisplay">0</span> / 3</div>
+            <div id="targetEmoji">💖</div>
+        </div>
+    </div>
+
+    <!-- SCREEN 3: Level 2 - Pop Balloons -->
+    <div id="screen-game2" class="screen hidden">
+        <div id="gameArea2">
+            <div class="game-ui">Level 2: Pop the Balloons<br><span id="scoreDisplay2">0</span> / 5</div>
+        </div>
+    </div>
+
+    <!-- SCREEN 4: Level 3 - Blow Candle -->
+    <div id="screen-game3" class="screen hidden">
+        <div id="gameArea3">
+            <div class="game-ui">Level 3: Tap fast to blow the candle! 💨</div>
+            <div id="candleEmoji">🎂</div>
+            <div class="progress-container">
+                <div class="progress-bar" id="blowProgress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN 5: Message Screen -->
+    <div id="screen-message" class="screen hidden">
+        <div class="container" id="card">
+            <div id="intro">
+                <h1>Hey Eshal... 👀</h1>
+                <p>I know I might be a little late, but I couldn't forget this special day.</p>
+                <button class="btn" id="startBtn">Open Message 🎀</button>
+            </div>
+
+            <div id="wishes" class="hidden wishes-content">
+                <h1>Happy Birthday<br><span class="highlight">Eshal!</span> 🎂🤍</h1>
+                <p>Hi Eshal! 👋 I know I'm a bit late, but I couldn't let your special day pass without wishing you the absolute best! 🥳 Happy Belated Birthday! May this year bring you endless joy, beautiful smiles, and all the success you deserve. You are an amazing friend, and I'm so grateful for our bond. Keep shining and smiling always! Have a truly blessed and perfect day! ✨ HAPPY BIRTHDAY CUTIEE! 🎀💖</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Music -->
     <audio id="bdayAudio" loop>
         <source src="song.mp3" type="audio/mpeg">
     </audio>
 
     <script>
+        // DOM Elements
+        const screenHome = document.getElementById('screen-home');
+        const screenGame = document.getElementById('screen-game');
+        const screenGame2 = document.getElementById('screen-game2');
+        const screenGame3 = document.getElementById('screen-game3');
+        const screenMessage = document.getElementById('screen-message');
+        
+        const btnPlayGame = document.getElementById('btnPlayGame');
+        const btnSkipGame = document.getElementById('btnSkipGame');
+        
+        // Game 1 Elements
+        const targetEmoji = document.getElementById('targetEmoji');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        
+        // Game 2 Elements
+        const gameArea2 = document.getElementById('gameArea2');
+        const scoreDisplay2 = document.getElementById('scoreDisplay2');
+        
+        // Game 3 Elements
+        const candleEmoji = document.getElementById('candleEmoji');
+        const blowProgress = document.getElementById('blowProgress');
+
+        // Message Elements
         const startBtn = document.getElementById('startBtn');
         const intro = document.getElementById('intro');
         const wishes = document.getElementById('wishes');
         const card = document.getElementById('card');
         const audio = document.getElementById('bdayAudio');
 
+        // Variables
+        let score1 = 0;
+        let score2 = 0;
+        let blowPower = 0;
+        let gameInterval1;
+        let balloonInterval;
+        let decayInterval;
+
+        // --- Navigation ---
+        btnSkipGame.addEventListener('click', () => {
+            screenHome.classList.add('hidden');
+            screenMessage.classList.remove('hidden');
+        });
+
+        btnPlayGame.addEventListener('click', () => {
+            screenHome.classList.add('hidden');
+            screenGame.classList.remove('hidden');
+            startGame1();
+        });
+
+        // --- LEVEL 1: Catch Hearts ---
+        function startGame1() {
+            score1 = 0;
+            scoreDisplay.innerText = score1;
+            moveTarget();
+            gameInterval1 = setInterval(moveTarget, 1000);
+        }
+
+        function moveTarget() {
+            const x = Math.floor(Math.random() * 80) + 10;
+            const y = Math.floor(Math.random() * 70) + 15;
+            targetEmoji.style.left = `${x}vw`;
+            targetEmoji.style.top = `${y}vh`;
+        }
+
+        targetEmoji.addEventListener('click', () => {
+            score1++;
+            scoreDisplay.innerText = score1;
+            
+            if (score1 >= 3) {
+                clearInterval(gameInterval1);
+                setTimeout(() => {
+                    screenGame.classList.add('hidden');
+                    screenGame2.classList.remove('hidden');
+                    startGame2();
+                }, 400);
+            } else {
+                moveTarget();
+                clearInterval(gameInterval1);
+                gameInterval1 = setInterval(moveTarget, 1000);
+            }
+        });
+
+        // --- LEVEL 2: Pop Balloons ---
+        function startGame2() {
+            score2 = 0;
+            scoreDisplay2.innerText = score2;
+            spawnBalloon();
+            balloonInterval = setInterval(spawnBalloon, 800);
+        }
+
+        function spawnBalloon() {
+            if(score2 >= 5) return;
+            const balloon = document.createElement('div');
+            balloon.classList.add('balloon');
+            balloon.innerText = '🎈';
+            balloon.style.left = `${Math.floor(Math.random() * 80) + 10}vw`;
+            
+            balloon.addEventListener('click', function() {
+                this.remove();
+                score2++;
+                scoreDisplay2.innerText = score2;
+                if(score2 >= 5) {
+                    clearInterval(balloonInterval);
+                    setTimeout(() => {
+                        screenGame2.classList.add('hidden');
+                        screenGame3.classList.remove('hidden');
+                        startGame3();
+                    }, 500);
+                }
+            });
+
+            gameArea2.appendChild(balloon);
+            
+            // Cleanup missed balloons
+            setTimeout(() => {
+                if(balloon.parentNode) balloon.remove();
+            }, 4000);
+        }
+
+        // --- LEVEL 3: Blow Candle ---
+        function startGame3() {
+            blowPower = 0;
+            updateProgressBar();
+            
+            decayInterval = setInterval(() => {
+                if (blowPower > 0) {
+                    blowPower -= 5;
+                    updateProgressBar();
+                }
+            }, 200);
+        }
+
+        candleEmoji.addEventListener('click', () => {
+            blowPower += 15; // Increase power per tap
+            if (blowPower >= 100) {
+                blowPower = 100;
+                updateProgressBar();
+                clearInterval(decayInterval);
+                candleEmoji.innerText = '🕯️'; // Candle blown out!
+                
+                setTimeout(() => {
+                    screenGame3.classList.add('hidden');
+                    screenMessage.classList.remove('hidden');
+                }, 800);
+            } else {
+                updateProgressBar();
+            }
+        });
+
+        function updateProgressBar() {
+            blowProgress.style.width = `${blowPower}%`;
+        }
+
+        // --- FINAL MESSAGE LOGIC ---
         startBtn.addEventListener('click', () => {
             // Play the music
             audio.play().catch(error => console.log("Audio play failed:", error));
@@ -160,7 +454,7 @@
                 
                 setTimeout(() => {
                     el.remove();
-                }, 6000); // Remove after animation ends
+                }, 6000);
             }, 300);
         }
     </script>
