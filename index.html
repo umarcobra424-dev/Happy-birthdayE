@@ -335,12 +335,15 @@
         let decayInterval;
 
         // --- Navigation ---
+        // Play audio on first interaction (Play or Skip button)
         btnSkipGame.addEventListener('click', () => {
+            audio.play().catch(error => console.log("Audio play failed:", error));
             screenHome.classList.add('hidden');
             screenMessage.classList.remove('hidden');
         });
 
         btnPlayGame.addEventListener('click', () => {
+            audio.play().catch(error => console.log("Audio play failed:", error));
             screenHome.classList.add('hidden');
             screenGame.classList.remove('hidden');
             startGame1();
@@ -452,9 +455,6 @@
 
         // --- FINAL MESSAGE LOGIC ---
         startBtn.addEventListener('click', () => {
-            // Play the music
-            audio.play().catch(error => console.log("Audio play failed:", error));
-            
             // Switch UI
             intro.classList.add('hidden');
             wishes.classList.remove('hidden');
